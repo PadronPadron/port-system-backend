@@ -1,0 +1,7 @@
+ALTER TABLE "webhook_endpoints"
+ADD COLUMN IF NOT EXISTS "description" TEXT,
+ADD COLUMN IF NOT EXISTS "secret" TEXT,
+ADD COLUMN IF NOT EXISTS "timeoutSeconds" INTEGER NOT NULL DEFAULT 10;
+
+ALTER TABLE "webhook_deliveries"
+ADD COLUMN IF NOT EXISTS "requestHeaders" JSONB;

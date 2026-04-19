@@ -1,0 +1,1722 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApiClientRole {
+  ADMIN
+  SUPERVISOR
+  DISPATCHER
+  OPERATOR
+  GATE_OPERATOR
+  WAREHOUSE
+  DOCUMENTS
+  CLIENT
+  VIEWER
+}
+
+enum ServicePlan {
+  BASIC
+  STANDARD
+  ENTERPRISE
+}
+
+enum CompanyUserRole {
+  COMPANY_ADMIN
+  COMPANY_USER
+}
+
+enum CompanyBusinessRole {
+  CARGO_OWNER
+  LOGISTICS_COMPANY
+  CARRIER
+  BROKER
+}
+
+enum CompanyPortAccessStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum PortUserRole {
+  SUPERVISOR
+  DISPATCHER
+  OPERATOR
+  GATE_OPERATOR
+  WAREHOUSE
+  DOCUMENTS
+  VIEWER
+}
+
+enum OperationDirection {
+  EXPORT
+  IMPORT
+  TRANSIT
+}
+
+enum BerthStatus {
+  AVAILABLE
+  RESERVED
+  IN_USE
+  BLOCKED
+  OUT_OF_SERVICE
+}
+
+enum PortResourceType {
+  CRANE
+  LOADER
+  CONVEYOR
+  WEIGHBRIDGE
+  GATE_LANE
+  WAREHOUSE_LINE
+  TUG
+  LABORATORY
+  INSPECTOR
+  CREW
+  OTHER
+}
+
+enum PortResourceStatus {
+  AVAILABLE
+  ASSIGNED
+  BLOCKED
+  OUT_OF_SERVICE
+}
+
+enum ResourceAssignmentTargetType {
+  OPERATION
+  TRUCK_VISIT
+  BERTH_WINDOW
+}
+
+enum ResourceDowntimeReason {
+  MAINTENANCE
+  FAILURE
+  OCCUPIED
+  WEATHER_STOP
+  EXTERNAL_INSPECTION
+  MANUAL_BLOCK
+}
+
+enum QueueEntryStatus {
+  ACTIVE
+  FROZEN
+  COMPLETED
+  CANCELLED
+}
+
+enum QueuePriority {
+  LOW
+  NORMAL
+  HIGH
+  CRITICAL
+}
+
+enum OperationDelayReason {
+  WEATHER
+  DOCUMENTS
+  CARGO_NOT_READY
+  RESOURCE_UNAVAILABLE
+  BERTH_CONFLICT
+  INSPECTION
+  SAFETY
+  MANUAL_HOLD
+  OTHER
+}
+
+enum AlertSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum AlertCategory {
+  DOCUMENTS
+  CARGO
+  BERTH
+  RESOURCE
+  QUEUE
+  TRUCK
+  OPERATION
+}
+
+enum IncidentType {
+  DAMAGE
+  SPILL
+  SAFETY
+  ENVIRONMENTAL
+  CARGO_CONTAMINATION
+  UNAUTHORIZED_ACCESS
+  EQUIPMENT_FAILURE
+}
+
+enum IncidentStatus {
+  OPEN
+  IN_PROGRESS
+  CLOSED
+}
+
+enum CorrectiveActionStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum ShiftStatus {
+  ACTIVE
+  HANDED_OVER
+  CLOSED
+}
+
+enum OpenIssueStatus {
+  OPEN
+  RESOLVED
+  CANCELLED
+}
+
+enum ReadinessStatus {
+  PENDING
+  READY
+}
+
+enum VesselCategory {
+  DRY_CARGO_BARGE
+  TANK_BARGE
+  CONTAINER_BARGE
+  PUSH_BOAT
+  OTHER
+}
+
+enum VesselUnitType {
+  BARGE
+  PUSH_BOAT
+  TUG
+  SUPPORT
+  OTHER
+}
+
+enum ConvoyStatus {
+  PLANNED
+  ARRIVED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ArrivalStatus {
+  NOT_ARRIVED
+  ARRIVED
+}
+
+enum OperationStatus {
+  DRAFT
+  PLANNED
+  WAITING_ARRIVAL
+  ARRIVED_AT_ROADS
+  READY_FOR_BERTH
+  QUEUED
+  BERTH_ASSIGNED
+  AT_BERTH
+  READY_TO_START
+  IN_PROGRESS
+  PAUSED
+  COMPLETED
+  DEPARTED
+  CANCELLED
+}
+
+enum OperationExecutionStatus {
+  PLANNED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum AuditAction {
+  OPERATION_CREATED
+  OPERATION_UPDATED
+  CARGO_MARKED_READY
+  DOCUMENTS_MARKED_READY
+  BARGE_MARKED_ARRIVED
+  OPERATION_STARTED
+  OPERATION_COMPLETED
+  OPERATION_ON_HOLD
+  OPERATION_RESUMED
+}
+
+enum ActorType {
+  SYSTEM
+  USER
+}
+
+enum SlotStatus {
+  AVAILABLE
+  RESERVED
+  IN_USE
+  COMPLETED
+  BLOCKED
+}
+
+enum SlotType {
+  BARGE
+  TRUCK
+}
+
+enum TransportType {
+  BARGE
+  TRUCK
+}
+
+enum TruckVisitStatus {
+  REQUESTED
+  APPROVED
+  SCHEDULED
+  PRECHECK_PENDING
+  ARRIVED
+  AT_GATE
+  SECURITY_CHECK
+  WEIGH_IN
+  READY_FOR_LOADING
+  LOADING
+  WEIGH_OUT
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum DocumentTypeCode {
+  INVOICE
+  PACKING_LIST
+  EXPORT_DECLARATION
+  BILL_OF_LADING
+  RIVER_MANIFEST
+  WEIGHT_CERTIFICATE
+  QUALITY_CERTIFICATE
+  ORIGIN_CERTIFICATE
+  PORT_ENTRY_AUTHORIZATION
+  CUSTOMS_RELEASE
+  SANITARY_CERTIFICATE
+  DANGEROUS_GOODS_DECLARATION
+  TRUCK_GATE_PASS
+  CERTIFICATE
+  OTHER
+}
+
+enum OperationDocumentStatus {
+  NOT_UPLOADED
+  UPLOADED
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+  EXPIRED
+  WAIVED
+}
+
+enum GateCheckpointType {
+  ARRIVAL
+  GATE_IN
+  GATE_OUT
+  SECURITY_CHECK
+  DOCUMENT_CHECK
+}
+
+enum GateCheckpointResult {
+  PASSED
+  FAILED
+  HOLD
+}
+
+enum WeighbridgeStage {
+  WEIGH_IN
+  WEIGH_OUT
+}
+
+enum InspectionStatus {
+  PASSED
+  FAILED
+  HOLD
+}
+
+enum CargoTypeCode {
+  SOYBEANS
+  SOYBEAN_MEAL
+  CORN
+  WHEAT
+  RICE
+  SUGAR
+  GRAIN
+  FERTILIZER
+  CONTAINER
+  LIQUID
+  VEGETABLE_OIL
+  FUEL
+  CLINKER
+  TIMBER
+  BULK
+  OTHER
+}
+
+enum OperationCargoStatus {
+  PENDING
+  READY
+}
+
+enum InventoryLotStatus {
+  AVAILABLE
+  RESERVED
+  BLOCKED
+  QUALITY_HOLD
+  CONSUMED
+}
+
+enum CargoQualityStatus {
+  PENDING
+  PASSED
+  FAILED
+  HOLD
+}
+
+enum CargoMovementType {
+  INBOUND
+  RESERVE
+  RELEASE
+  LOAD_OUT
+  TRANSFER
+  ADJUSTMENT
+}
+
+model Slot {
+  id        String     @id @default(uuid())
+  portId    String
+  resource  String
+  slotType  SlotType   @default(BARGE)
+  startAt   DateTime
+  endAt     DateTime
+  status    SlotStatus @default(AVAILABLE)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  operations Operation[]
+  port       Port       @relation(fields: [portId], references: [id], onDelete: Cascade)
+  truckVisits TruckVisit[]
+  berthWindows BerthWindow[]
+
+  @@index([portId])
+  @@index([startAt])
+  @@index([endAt])
+  @@index([status])
+  @@index([resource])
+  @@index([slotType])
+  @@map("slots")
+}
+
+model Operation {
+  id              String               @id @default(uuid())
+  portId          String
+  transportType   TransportType        @default(BARGE)
+  convoyId        String?
+  leadVesselUnitId String?
+  bargeNumber     String
+  bargeName       String?
+  berthId         String?
+  vesselTypeId    String?
+  vesselType      VesselType?          @relation(fields: [vesselTypeId], references: [id])
+  clientId        String?
+  client          Client?              @relation(fields: [clientId], references: [id])
+  slotId          String?
+  slot            Slot?                @relation(fields: [slotId], references: [id])
+  status          OperationStatus      @default(DRAFT)
+  direction       OperationDirection   @default(EXPORT)
+  priority        QueuePriority        @default(NORMAL)
+  cargoStatus     ReadinessStatus      @default(PENDING)
+  documentsStatus ReadinessStatus      @default(PENDING)
+  arrivalStatus   ArrivalStatus        @default(NOT_ARRIVED)
+  queuePosition   Int?
+  promisedWindowStart DateTime?
+  promisedWindowEnd DateTime?
+  ata             DateTime?
+  atBerthAt       DateTime?
+  loadingStartedAt DateTime?
+  loadingFinishedAt DateTime?
+  departedAt      DateTime?
+  plannedVolume   Decimal?
+  actualVolume    Decimal?
+  plannedProductivity Decimal?
+  actualProductivity Decimal?
+  draftMeters     Decimal?
+  hazardousCargo  Boolean              @default(false)
+  eta             DateTime?
+  plannedStart    DateTime?
+  plannedEnd      DateTime?
+  actualStart     DateTime?
+  actualFinish    DateTime?
+  arrivedAt       DateTime?
+  statusBeforeHold OperationStatus?
+  holdReason      String?
+  holdAt          DateTime?
+  resumedAt       DateTime?
+  note            String?
+  cargoItems      OperationCargoItem[]
+  documents       OperationDocument[]
+  auditLogs       AuditLog[]
+  convoy          Convoy?              @relation(fields: [convoyId], references: [id], onDelete: SetNull)
+  leadVesselUnit  VesselUnit?          @relation("OperationLeadVessel", fields: [leadVesselUnitId], references: [id], onDelete: SetNull)
+  berth           Berth?               @relation(fields: [berthId], references: [id])
+  berthWindows    BerthWindow[]
+  queueEntries    QueueEntry[]
+  delays          OperationDelay[]
+  events          OperationEvent[]
+  executions      OperationExecution[]
+  resourceAssignments ResourceAssignment[]
+  inventoryLots   InventoryLot[]
+  cargoReadinessChecks CargoReadinessCheck[]
+  cargoMovements  CargoMovement[]
+  port            Port                 @relation(fields: [portId], references: [id], onDelete: Cascade)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([portId])
+  @@index([convoyId])
+  @@index([leadVesselUnitId])
+  @@index([bargeNumber])
+  @@index([berthId])
+  @@index([vesselTypeId])
+  @@index([clientId])
+  @@index([slotId])
+  @@index([status])
+  @@index([transportType])
+  @@index([direction])
+  @@index([priority])
+  @@index([arrivalStatus])
+  @@index([cargoStatus])
+  @@index([documentsStatus])
+  @@index([eta])
+  @@index([plannedStart])
+  @@map("operations")
+}
+
+model OperationExecution {
+  id                  String                 @id @default(uuid())
+  portId              String
+  operationId         String
+  status              OperationExecutionStatus @default(PLANNED)
+  startedAt           DateTime?
+  pausedAt            DateTime?
+  resumedAt           DateTime?
+  completedAt         DateTime?
+  plannedVolume       Decimal?
+  actualVolume        Decimal?
+  plannedProductivity Decimal?
+  actualProductivity  Decimal?
+  note                String?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+
+  port                Port                   @relation(fields: [portId], references: [id], onDelete: Cascade)
+  operation           Operation              @relation(fields: [operationId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([operationId])
+  @@index([status])
+  @@map("operation_executions")
+}
+
+model AuditLog {
+  id          String      @id @default(uuid())
+  operationId String
+  action      AuditAction
+  actorType   ActorType   @default(SYSTEM)
+  actorId     String?
+  message     String?
+  metadata    Json?
+  createdAt   DateTime    @default(now())
+
+  operation Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+
+  @@index([operationId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Port {
+  id        String   @id @default(uuid())
+  code      String   @unique
+  name      String
+  country   String?
+  city      String?
+  timezone  String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companyAccesses  CompanyPortAccess[]
+  berths           Berth[]
+  berthWindows     BerthWindow[]
+  resources        PortResource[]
+  resourceAssignments ResourceAssignment[]
+  resourceDowntimes ResourceDowntime[]
+  slots            Slot[]
+  operations       Operation[]
+  vesselUnits      VesselUnit[]
+  convoys          Convoy[]
+  operationExecutions OperationExecution[]
+  documentRequirementRules DocumentRequirementRule[]
+  queueEntries     QueueEntry[]
+  queueRules       QueueRule[]
+  queueReorderLogs QueueReorderLog[]
+  operationDelays  OperationDelay[]
+  operationEvents  OperationEvent[]
+  alerts           Alert[]
+  incidents        Incident[]
+  shifts           Shift[]
+  openIssues       OpenIssue[]
+  stockLocations   StockLocation[]
+  inventoryLots    InventoryLot[]
+  cargoReadinessChecks CargoReadinessCheck[]
+  cargoQualityChecks CargoQualityCheck[]
+  cargoMovements   CargoMovement[]
+  truckVisits      TruckVisit[]
+  gateCheckpointEvents GateCheckpointEvent[]
+  weighbridgeTickets WeighbridgeTicket[]
+  sealChecks SealCheck[]
+  vehicleInspections VehicleInspection[]
+  apiClients       ApiClient[]
+  users            PortUser[]
+  portalSessions   ClientPortalSession[] @relation("SelectedPortSessions")
+  userSessions     PortUserSession[]
+  webhookEndpoints WebhookEndpoint[]
+
+  @@index([isActive])
+  @@map("ports")
+}
+
+model Client {
+  id        String   @id @default(uuid())
+  name      String
+  code      String?  @unique
+  companyType CompanyBusinessRole @default(CARGO_OWNER)
+  isActive  Boolean  @default(true)
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companyAccesses CompanyPortAccess[]
+  operations Operation[]
+  apiClients ApiClient[]
+  users      ClientUser[]
+  sessions   ClientPortalSession[]
+  truckVisits TruckVisit[]
+
+  @@index([name])
+  @@index([isActive])
+  @@map("clients")
+}
+
+model CompanyPortAccess {
+  id            String                  @id @default(uuid())
+  clientId      String
+  portId        String
+  status        CompanyPortAccessStatus @default(ACTIVE)
+  portalEnabled Boolean                 @default(true)
+  plan          ServicePlan             @default(BASIC)
+  maxUsers      Int                     @default(3)
+  contractNumber String?
+  isActive      Boolean                 @default(true)
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  port   Port   @relation(fields: [portId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, portId])
+  @@index([clientId])
+  @@index([portId])
+  @@index([status])
+  @@index([isActive])
+  @@map("company_port_access")
+}
+
+model VesselType {
+  id        String         @id @default(uuid())
+  code      String         @unique
+  name      String
+  category  VesselCategory
+  isActive  Boolean        @default(true)
+  notes     String?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  operations Operation[]
+  vesselUnits VesselUnit[]
+
+  @@index([category])
+  @@index([isActive])
+  @@map("vessel_types")
+}
+
+model VesselUnit {
+  id                 String         @id @default(uuid())
+  portId             String
+  vesselTypeId       String?
+  unitType           VesselUnitType @default(BARGE)
+  code               String
+  name               String?
+  registrationNumber String?
+  draftMeters        Decimal?
+  hazardousCargo     Boolean        @default(false)
+  isActive           Boolean        @default(true)
+  notes              String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  port               Port           @relation(fields: [portId], references: [id], onDelete: Cascade)
+  vesselType         VesselType?    @relation(fields: [vesselTypeId], references: [id], onDelete: SetNull)
+  convoyMemberships  ConvoyMember[]
+  leadOperations     Operation[]    @relation("OperationLeadVessel")
+
+  @@unique([portId, code])
+  @@index([portId])
+  @@index([vesselTypeId])
+  @@index([unitType])
+  @@index([isActive])
+  @@map("vessel_units")
+}
+
+model Convoy {
+  id         String       @id @default(uuid())
+  portId     String
+  code       String
+  name       String?
+  status     ConvoyStatus @default(PLANNED)
+  eta        DateTime?
+  ata        DateTime?
+  note       String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  port       Port         @relation(fields: [portId], references: [id], onDelete: Cascade)
+  members    ConvoyMember[]
+  operations Operation[]
+
+  @@unique([portId, code])
+  @@index([portId])
+  @@index([status])
+  @@index([eta])
+  @@map("convoys")
+}
+
+model ConvoyMember {
+  id           String     @id @default(uuid())
+  convoyId     String
+  vesselUnitId String
+  position     Int?
+  role         String?
+  createdAt    DateTime   @default(now())
+
+  convoy       Convoy     @relation(fields: [convoyId], references: [id], onDelete: Cascade)
+  vesselUnit   VesselUnit @relation(fields: [vesselUnitId], references: [id], onDelete: Cascade)
+
+  @@unique([convoyId, vesselUnitId])
+  @@index([convoyId])
+  @@index([vesselUnitId])
+  @@map("convoy_members")
+}
+
+model DocumentType {
+  id         String           @id @default(uuid())
+  code       DocumentTypeCode @unique
+  name       String
+  isActive   Boolean          @default(true)
+  isRequired Boolean          @default(false)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  documents OperationDocument[]
+  requirementRules DocumentRequirementRule[]
+
+  @@index([isActive])
+  @@map("document_types")
+}
+
+model DocumentRequirementRule {
+  id             String              @id @default(uuid())
+  portId         String?
+  documentTypeId String
+  cargoTypeId    String?
+  companyType    CompanyBusinessRole?
+  direction      OperationDirection?
+  transportType  TransportType?
+  hazardousCargo Boolean?
+  isRequired     Boolean             @default(true)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  port           Port?               @relation(fields: [portId], references: [id], onDelete: Cascade)
+  documentType   DocumentType        @relation(fields: [documentTypeId], references: [id], onDelete: Cascade)
+  cargoType      CargoType?          @relation(fields: [cargoTypeId], references: [id], onDelete: SetNull)
+
+  @@index([portId])
+  @@index([documentTypeId])
+  @@index([cargoTypeId])
+  @@map("document_requirement_rules")
+}
+
+model OperationDocument {
+  id             String                  @id @default(uuid())
+  operationId    String
+  documentTypeId String
+  title          String
+  originalFileName String?
+  storedFileName String?
+  storagePath    String?
+  mimeType       String?
+  sizeBytes      Int?
+  status         OperationDocumentStatus @default(UPLOADED)
+  comment        String?
+  uploadedAt     DateTime?
+  verifiedAt     DateTime?
+  expiresAt      DateTime?
+  waivedAt       DateTime?
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+
+  operation    Operation    @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  documentType DocumentType @relation(fields: [documentTypeId], references: [id])
+  versions     DocumentVersion[]
+  reviews      DocumentReview[]
+
+  @@index([operationId])
+  @@index([documentTypeId])
+  @@index([status])
+  @@map("operation_documents")
+}
+
+model DocumentVersion {
+  id                String            @id @default(uuid())
+  operationDocumentId String
+  versionNumber     Int
+  originalFileName  String?
+  storedFileName    String?
+  storagePath       String?
+  mimeType          String?
+  sizeBytes         Int?
+  uploadedAt        DateTime?
+  createdAt         DateTime          @default(now())
+
+  operationDocument OperationDocument @relation(fields: [operationDocumentId], references: [id], onDelete: Cascade)
+
+  @@unique([operationDocumentId, versionNumber])
+  @@index([operationDocumentId])
+  @@map("document_versions")
+}
+
+model DocumentReview {
+  id                String                  @id @default(uuid())
+  operationDocumentId String
+  status            OperationDocumentStatus
+  comment           String?
+  reviewerId        String?
+  createdAt         DateTime                @default(now())
+
+  operationDocument OperationDocument       @relation(fields: [operationDocumentId], references: [id], onDelete: Cascade)
+
+  @@index([operationDocumentId])
+  @@index([status])
+  @@map("document_reviews")
+}
+
+model CargoType {
+  id        String        @id @default(uuid())
+  code      CargoTypeCode @unique
+  name      String
+  isActive  Boolean       @default(true)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  cargoItems OperationCargoItem[]
+  truckVisits TruckVisit[]
+  documentRequirementRules DocumentRequirementRule[]
+  inventoryLots InventoryLot[]
+
+  @@index([isActive])
+  @@map("cargo_types")
+}
+
+model StockLocation {
+  id          String   @id @default(uuid())
+  portId      String
+  code        String
+  name        String
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  port        Port          @relation(fields: [portId], references: [id], onDelete: Cascade)
+  inventoryLots InventoryLot[]
+
+  @@unique([portId, code])
+  @@index([portId])
+  @@index([isActive])
+  @@map("stock_locations")
+}
+
+model InventoryLot {
+  id                 String             @id @default(uuid())
+  portId             String
+  cargoTypeId        String
+  stockLocationId    String
+  operationId        String?
+  lotCode            String
+  quantity           Decimal
+  reservedQuantity   Decimal            @default(0)
+  availableQuantity  Decimal
+  unit               String?
+  status             InventoryLotStatus @default(AVAILABLE)
+  qualityStatus      CargoQualityStatus @default(PENDING)
+  blockedReason      String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  port               Port               @relation(fields: [portId], references: [id], onDelete: Cascade)
+  cargoType          CargoType          @relation(fields: [cargoTypeId], references: [id], onDelete: Cascade)
+  stockLocation      StockLocation      @relation(fields: [stockLocationId], references: [id], onDelete: Cascade)
+  operation          Operation?         @relation(fields: [operationId], references: [id], onDelete: SetNull)
+  readinessChecks    CargoReadinessCheck[]
+  qualityChecks      CargoQualityCheck[]
+  movements          CargoMovement[]
+
+  @@unique([portId, lotCode])
+  @@index([portId])
+  @@index([cargoTypeId])
+  @@index([stockLocationId])
+  @@index([operationId])
+  @@index([status])
+  @@map("inventory_lots")
+}
+
+model CargoReadinessCheck {
+  id            String     @id @default(uuid())
+  portId        String
+  inventoryLotId String
+  operationId   String?
+  status        ReadinessStatus
+  note          String?
+  checkedBy     String?
+  checkedAt     DateTime   @default(now())
+
+  port          Port       @relation(fields: [portId], references: [id], onDelete: Cascade)
+  inventoryLot  InventoryLot @relation(fields: [inventoryLotId], references: [id], onDelete: Cascade)
+  operation     Operation? @relation(fields: [operationId], references: [id], onDelete: SetNull)
+
+  @@index([portId])
+  @@index([inventoryLotId])
+  @@index([operationId])
+  @@map("cargo_readiness_checks")
+}
+
+model CargoQualityCheck {
+  id            String            @id @default(uuid())
+  portId        String
+  inventoryLotId String
+  status        CargoQualityStatus
+  note          String?
+  checkedBy     String?
+  checkedAt     DateTime          @default(now())
+
+  port          Port              @relation(fields: [portId], references: [id], onDelete: Cascade)
+  inventoryLot  InventoryLot      @relation(fields: [inventoryLotId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([inventoryLotId])
+  @@index([status])
+  @@map("cargo_quality_checks")
+}
+
+model CargoMovement {
+  id             String            @id @default(uuid())
+  portId         String
+  inventoryLotId String
+  operationId    String?
+  type           CargoMovementType
+  quantity       Decimal
+  fromLocationId String?
+  toLocationId   String?
+  note           String?
+  createdBy      String?
+  createdAt      DateTime          @default(now())
+
+  port           Port              @relation(fields: [portId], references: [id], onDelete: Cascade)
+  inventoryLot   InventoryLot      @relation(fields: [inventoryLotId], references: [id], onDelete: Cascade)
+  operation      Operation?        @relation(fields: [operationId], references: [id], onDelete: SetNull)
+
+  @@index([portId])
+  @@index([inventoryLotId])
+  @@index([operationId])
+  @@index([type])
+  @@map("cargo_movements")
+}
+
+model ApiClient {
+  id         String        @id @default(uuid())
+  name       String
+  role       ApiClientRole
+  portId     String?
+  clientId   String?
+  keyPrefix  String
+  apiKeyHash String        @unique
+  isActive   Boolean       @default(true)
+  lastUsedAt DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  port       Port?         @relation(fields: [portId], references: [id])
+  client     Client?       @relation(fields: [clientId], references: [id])
+
+  @@index([portId])
+  @@index([clientId])
+  @@index([role])
+  @@index([isActive])
+  @@map("api_clients")
+}
+
+model ClientUser {
+  id           String   @id @default(uuid())
+  clientId     String
+  fullName     String
+  email        String?  @unique
+  login        String   @unique
+  roleInCompany CompanyUserRole @default(COMPANY_USER)
+  passwordHash String
+  passwordSalt String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  client   Client                @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  sessions ClientPortalSession[]
+
+  @@index([clientId])
+  @@index([isActive])
+  @@map("client_users")
+}
+
+model ClientPortalSession {
+  id           String   @id @default(uuid())
+  clientId     String
+  clientUserId String
+  selectedPortId String?
+  tokenHash    String   @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  lastUsedAt   DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  client     Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  clientUser ClientUser @relation(fields: [clientUserId], references: [id], onDelete: Cascade)
+  selectedPort Port?    @relation("SelectedPortSessions", fields: [selectedPortId], references: [id])
+
+  @@index([clientId])
+  @@index([clientUserId])
+  @@index([selectedPortId])
+  @@index([expiresAt])
+  @@index([revokedAt])
+  @@map("client_portal_sessions")
+}
+
+model PortUser {
+  id           String       @id @default(uuid())
+  portId       String
+  fullName     String
+  email        String?      @unique
+  login        String       @unique
+  role         PortUserRole
+  passwordHash String
+  passwordSalt String
+  isActive     Boolean      @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  port     Port              @relation(fields: [portId], references: [id], onDelete: Cascade)
+  sessions PortUserSession[]
+
+  @@index([portId])
+  @@index([role])
+  @@index([isActive])
+  @@map("port_users")
+}
+
+model PortUserSession {
+  id         String   @id @default(uuid())
+  portId     String
+  portUserId String
+  tokenHash  String   @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  lastUsedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  port     Port     @relation(fields: [portId], references: [id], onDelete: Cascade)
+  portUser PortUser @relation(fields: [portUserId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([portUserId])
+  @@index([expiresAt])
+  @@index([revokedAt])
+  @@map("port_user_sessions")
+}
+
+model Berth {
+  id          String      @id @default(uuid())
+  portId      String
+  code        String
+  name        String
+  status      BerthStatus @default(AVAILABLE)
+  isActive    Boolean     @default(true)
+  notes       String?
+  createdBy   String?
+  updatedBy   String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  port        Port         @relation(fields: [portId], references: [id], onDelete: Cascade)
+  operations  Operation[]
+  windows     BerthWindow[]
+
+  @@unique([portId, code])
+  @@index([portId])
+  @@index([status])
+  @@index([isActive])
+  @@map("berths")
+}
+
+model BerthWindow {
+  id          String      @id @default(uuid())
+  portId      String
+  berthId     String
+  operationId String?
+  slotId      String?
+  startAt     DateTime
+  endAt       DateTime
+  status      BerthStatus @default(RESERVED)
+  notes       String?
+  createdBy   String?
+  updatedBy   String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  port        Port       @relation(fields: [portId], references: [id], onDelete: Cascade)
+  berth       Berth      @relation(fields: [berthId], references: [id], onDelete: Cascade)
+  operation   Operation? @relation(fields: [operationId], references: [id], onDelete: SetNull)
+  slot        Slot?      @relation(fields: [slotId], references: [id], onDelete: SetNull)
+  resourceAssignments ResourceAssignment[]
+
+  @@index([portId])
+  @@index([berthId])
+  @@index([operationId])
+  @@index([slotId])
+  @@index([startAt])
+  @@index([endAt])
+  @@map("berth_windows")
+}
+
+model PortResource {
+  id          String             @id @default(uuid())
+  portId      String
+  code        String
+  name        String
+  type        PortResourceType
+  status      PortResourceStatus @default(AVAILABLE)
+  isActive    Boolean            @default(true)
+  notes       String?
+  createdBy   String?
+  updatedBy   String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  port        Port                @relation(fields: [portId], references: [id], onDelete: Cascade)
+  assignments ResourceAssignment[]
+  downtimes   ResourceDowntime[]
+
+  @@unique([portId, code])
+  @@index([portId])
+  @@index([type])
+  @@index([status])
+  @@index([isActive])
+  @@map("port_resources")
+}
+
+model ResourceAssignment {
+  id            String                       @id @default(uuid())
+  portId        String
+  resourceId    String
+  targetType    ResourceAssignmentTargetType
+  operationId   String?
+  truckVisitId  String?
+  berthWindowId String?
+  assignedFrom  DateTime
+  assignedUntil DateTime?
+  note          String?
+  createdBy     String?
+  updatedBy     String?
+  createdAt     DateTime                     @default(now())
+  updatedAt     DateTime                     @updatedAt
+
+  port          Port         @relation(fields: [portId], references: [id], onDelete: Cascade)
+  resource      PortResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  operation     Operation?   @relation(fields: [operationId], references: [id], onDelete: SetNull)
+  truckVisit    TruckVisit?  @relation(fields: [truckVisitId], references: [id], onDelete: SetNull)
+  berthWindow   BerthWindow? @relation(fields: [berthWindowId], references: [id], onDelete: SetNull)
+
+  @@index([portId])
+  @@index([resourceId])
+  @@index([targetType])
+  @@index([operationId])
+  @@index([truckVisitId])
+  @@index([berthWindowId])
+  @@map("resource_assignments")
+}
+
+model ResourceDowntime {
+  id              String                 @id @default(uuid())
+  portId          String
+  resourceId      String
+  reason          ResourceDowntimeReason
+  startedAt       DateTime
+  endedAt         DateTime?
+  durationMinutes Int?
+  note            String?
+  initiatedBy     String?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  port            Port         @relation(fields: [portId], references: [id], onDelete: Cascade)
+  resource        PortResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([resourceId])
+  @@index([reason])
+  @@index([startedAt])
+  @@map("resource_downtimes")
+}
+
+model QueueEntry {
+  id             String           @id @default(uuid())
+  portId         String
+  operationId    String?
+  truckVisitId   String?
+  position       Int
+  priority       QueuePriority    @default(NORMAL)
+  status         QueueEntryStatus @default(ACTIVE)
+  frozenAt       DateTime?
+  completedAt    DateTime?
+  manualOverride Boolean          @default(false)
+  overrideReason String?
+  createdBy      String?
+  updatedBy      String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  port           Port       @relation(fields: [portId], references: [id], onDelete: Cascade)
+  operation      Operation? @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  truckVisit     TruckVisit? @relation(fields: [truckVisitId], references: [id], onDelete: Cascade)
+  reorderLogs    QueueReorderLog[]
+
+  @@index([portId])
+  @@index([operationId])
+  @@index([truckVisitId])
+  @@index([position])
+  @@index([status])
+  @@map("queue_entries")
+}
+
+model QueueRule {
+  id           String   @id @default(uuid())
+  portId       String
+  code         String
+  name         String
+  description  String?
+  isActive     Boolean  @default(true)
+  freezeQueue  Boolean  @default(false)
+  agingMinutes Int?
+  createdBy    String?
+  updatedBy    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  port         Port     @relation(fields: [portId], references: [id], onDelete: Cascade)
+
+  @@unique([portId, code])
+  @@index([portId])
+  @@index([isActive])
+  @@map("queue_rules")
+}
+
+model QueueReorderLog {
+  id               String    @id @default(uuid())
+  portId           String
+  queueEntryId     String
+  previousPosition Int
+  newPosition      Int
+  reason           String
+  changedBy        String?
+  createdAt        DateTime  @default(now())
+
+  port             Port      @relation(fields: [portId], references: [id], onDelete: Cascade)
+  queueEntry       QueueEntry @relation(fields: [queueEntryId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([queueEntryId])
+  @@index([createdAt])
+  @@map("queue_reorder_logs")
+}
+
+model OperationDelay {
+  id              String               @id @default(uuid())
+  portId          String
+  operationId     String?
+  truckVisitId    String?
+  reason          OperationDelayReason
+  startedAt       DateTime
+  endedAt         DateTime?
+  durationMinutes Int?
+  blocking        Boolean              @default(true)
+  note            String?
+  initiatedBy     String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  port            Port       @relation(fields: [portId], references: [id], onDelete: Cascade)
+  operation       Operation? @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  truckVisit      TruckVisit? @relation(fields: [truckVisitId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([operationId])
+  @@index([truckVisitId])
+  @@index([reason])
+  @@index([startedAt])
+  @@map("operation_delays")
+}
+
+model OperationEvent {
+  id             String   @id @default(uuid())
+  portId         String
+  operationId    String
+  eventType      String
+  eventAt        DateTime @default(now())
+  source         String?
+  justification  String?
+  metadata       Json?
+  createdBy      String?
+  createdAt      DateTime @default(now())
+
+  port           Port      @relation(fields: [portId], references: [id], onDelete: Cascade)
+  operation      Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([operationId])
+  @@index([eventType])
+  @@index([eventAt])
+  @@map("operation_events")
+}
+
+model Alert {
+  id             String        @id @default(uuid())
+  portId         String
+  severity       AlertSeverity
+  category       AlertCategory
+  title          String
+  message        String
+  operationId    String?
+  truckVisitId   String?
+  queueEntryId   String?
+  berthId        String?
+  resourceId     String?
+  createdAt      DateTime      @default(now())
+  resolvedAt     DateTime?
+  resolvedBy     String?
+  resolutionNote String?
+
+  port           Port         @relation(fields: [portId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([severity])
+  @@index([category])
+  @@index([resolvedAt])
+  @@map("alerts")
+}
+
+model Incident {
+  id             String         @id @default(uuid())
+  portId         String
+  type           IncidentType
+  status         IncidentStatus @default(OPEN)
+  severity       AlertSeverity
+  title          String
+  description    String
+  occurredAt     DateTime       @default(now())
+  reportedBy     String?
+  closedAt       DateTime?
+  closedBy       String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  port           Port                @relation(fields: [portId], references: [id], onDelete: Cascade)
+  attachments    IncidentAttachment[]
+  correctiveActions CorrectiveAction[]
+
+  @@index([portId])
+  @@index([type])
+  @@index([status])
+  @@index([severity])
+  @@map("incidents")
+}
+
+model IncidentAttachment {
+  id           String   @id @default(uuid())
+  incidentId   String
+  fileName     String
+  storagePath  String?
+  mimeType     String?
+  sizeBytes    Int?
+  createdAt    DateTime @default(now())
+
+  incident     Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+  @@map("incident_attachments")
+}
+
+model CorrectiveAction {
+  id           String                 @id @default(uuid())
+  incidentId   String
+  title        String
+  description  String?
+  ownerId      String?
+  dueAt        DateTime?
+  completedAt  DateTime?
+  status       CorrectiveActionStatus @default(OPEN)
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+
+  incident     Incident               @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+
+  @@index([incidentId])
+  @@index([status])
+  @@map("corrective_actions")
+}
+
+model Shift {
+  id             String        @id @default(uuid())
+  portId         String
+  name           String
+  startAt        DateTime
+  endAt          DateTime?
+  status         ShiftStatus   @default(ACTIVE)
+  startedBy      String?
+  handedOverTo   String?
+  acceptedBy     String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  port           Port          @relation(fields: [portId], references: [id], onDelete: Cascade)
+  logs           ShiftLog[]
+  handoverNotes  HandoverNote[]
+  openIssues     OpenIssue[]
+
+  @@index([portId])
+  @@index([status])
+  @@index([startAt])
+  @@map("shifts")
+}
+
+model ShiftLog {
+  id           String   @id @default(uuid())
+  shiftId      String
+  category     String
+  note         String
+  createdBy    String?
+  createdAt    DateTime @default(now())
+
+  shift        Shift    @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+
+  @@index([shiftId])
+  @@map("shift_logs")
+}
+
+model HandoverNote {
+  id           String   @id @default(uuid())
+  shiftId      String
+  note         String
+  isCritical   Boolean  @default(false)
+  createdBy    String?
+  createdAt    DateTime @default(now())
+
+  shift        Shift    @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+
+  @@index([shiftId])
+  @@map("handover_notes")
+}
+
+model OpenIssue {
+  id           String          @id @default(uuid())
+  portId       String
+  shiftId      String?
+  title        String
+  description  String?
+  severity     AlertSeverity
+  status       OpenIssueStatus @default(OPEN)
+  createdBy    String?
+  resolvedBy   String?
+  resolvedAt   DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  port         Port            @relation(fields: [portId], references: [id], onDelete: Cascade)
+  shift        Shift?          @relation(fields: [shiftId], references: [id], onDelete: SetNull)
+
+  @@index([portId])
+  @@index([shiftId])
+  @@index([status])
+  @@map("open_issues")
+}
+
+model TruckVisit {
+  id              String           @id @default(uuid())
+  portId          String
+  clientId        String
+  slotId          String?
+  queuePosition   Int?
+  priority        QueuePriority    @default(NORMAL)
+  cargoTypeId     String?
+  truckNumber     String
+  trailerNumber   String?
+  driverName      String
+  driverDocument  String?
+  cargoDescription String?
+  referenceNumber String?
+  status          TruckVisitStatus @default(REQUESTED)
+  plannedArrival  DateTime?
+  arrivedAt       DateTime?
+  gateEnteredAt   DateTime?
+  loadingStartedAt DateTime?
+  completedAt     DateTime?
+  note            String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  port      Port      @relation(fields: [portId], references: [id], onDelete: Cascade)
+  client    Client    @relation(fields: [clientId], references: [id])
+  slot      Slot?     @relation(fields: [slotId], references: [id])
+  cargoType CargoType? @relation(fields: [cargoTypeId], references: [id])
+  queueEntries QueueEntry[]
+  delays      OperationDelay[]
+  resourceAssignments ResourceAssignment[]
+  gateCheckpointEvents GateCheckpointEvent[]
+  weighbridgeTickets WeighbridgeTicket[]
+  sealChecks SealCheck[]
+  vehicleInspections VehicleInspection[]
+
+  @@index([portId])
+  @@index([clientId])
+  @@index([slotId])
+  @@index([cargoTypeId])
+  @@index([status])
+  @@index([priority])
+  @@index([plannedArrival])
+  @@index([truckNumber])
+  @@map("truck_visits")
+}
+
+model GateCheckpointEvent {
+  id             String               @id @default(uuid())
+  portId         String
+  truckVisitId   String
+  checkpointType GateCheckpointType
+  result         GateCheckpointResult
+  gateLane       String?
+  note           String?
+  createdAt      DateTime             @default(now())
+
+  port           Port                 @relation(fields: [portId], references: [id], onDelete: Cascade)
+  truckVisit     TruckVisit           @relation(fields: [truckVisitId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([truckVisitId])
+  @@index([checkpointType])
+  @@map("gate_checkpoint_events")
+}
+
+model WeighbridgeTicket {
+  id           String           @id @default(uuid())
+  portId       String
+  truckVisitId String
+  ticketNumber String
+  stage        WeighbridgeStage
+  tareWeight   Decimal?
+  grossWeight  Decimal?
+  netWeight    Decimal?
+  weighedAt    DateTime         @default(now())
+  note         String?
+  createdAt    DateTime         @default(now())
+
+  port         Port             @relation(fields: [portId], references: [id], onDelete: Cascade)
+  truckVisit   TruckVisit       @relation(fields: [truckVisitId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([truckVisitId])
+  @@index([stage])
+  @@map("weighbridge_tickets")
+}
+
+model SealCheck {
+  id           String           @id @default(uuid())
+  portId       String
+  truckVisitId String
+  sealNumber   String?
+  status       InspectionStatus
+  photoPath    String?
+  note         String?
+  createdAt    DateTime         @default(now())
+
+  port         Port             @relation(fields: [portId], references: [id], onDelete: Cascade)
+  truckVisit   TruckVisit       @relation(fields: [truckVisitId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([truckVisitId])
+  @@map("seal_checks")
+}
+
+model VehicleInspection {
+  id                  String           @id @default(uuid())
+  portId              String
+  truckVisitId        String
+  inspectionType      String
+  status              InspectionStatus
+  driverDocsValid     Boolean?
+  securityCheckPassed Boolean?
+  photoPath           String?
+  note                String?
+  createdAt           DateTime         @default(now())
+
+  port                Port             @relation(fields: [portId], references: [id], onDelete: Cascade)
+  truckVisit          TruckVisit       @relation(fields: [truckVisitId], references: [id], onDelete: Cascade)
+
+  @@index([portId])
+  @@index([truckVisitId])
+  @@index([status])
+  @@map("vehicle_inspections")
+}
+
+model OperationCargoItem {
+  id          String               @id @default(uuid())
+  operationId String
+  cargoTypeId String
+  title       String
+  quantity    Decimal?
+  unit        String?
+  status      OperationCargoStatus @default(PENDING)
+  comment     String?
+  readyAt     DateTime?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  operation Operation @relation(fields: [operationId], references: [id], onDelete: Cascade)
+  cargoType CargoType @relation(fields: [cargoTypeId], references: [id])
+
+  @@index([operationId])
+  @@index([cargoTypeId])
+  @@index([status])
+  @@map("operation_cargo_items")
+}
+
+enum WebhookEvent {
+  OPERATION_CREATED
+  OPERATION_UPDATED
+  OPERATION_STARTED
+  OPERATION_COMPLETED
+  OPERATION_ON_HOLD
+  OPERATION_RESUMED
+  QUEUE_POSITION_CHANGED
+  BERTH_ASSIGNED
+  RESOURCE_ASSIGNED
+  RESOURCE_RELEASED
+  TRUCK_VISIT_STAGE_CHANGED
+  DOCUMENT_STATUS_CHANGED
+  INCIDENT_CREATED
+  ALERT_CREATED
+  ALERT_RESOLVED
+  SHIFT_HANDOVER_COMPLETED
+}
+
+enum WebhookDeliveryStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model WebhookEndpoint {
+  id         String                @id @default(uuid())
+  portId     String?
+  description String?
+  url        String
+  secret     String?
+  timeoutSeconds Int               @default(10)
+  isActive   Boolean               @default(true)
+  events     WebhookSubscription[]
+  deliveries WebhookDelivery[]
+  createdAt  DateTime              @default(now())
+  updatedAt  DateTime              @updatedAt
+
+  port       Port?                 @relation(fields: [portId], references: [id])
+
+  @@index([portId])
+  @@index([isActive])
+  @@map("webhook_endpoints")
+}
+
+model WebhookSubscription {
+  id         String       @id @default(uuid())
+  endpointId String
+  event      WebhookEvent
+  createdAt  DateTime     @default(now())
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@unique([endpointId, event])
+  @@index([event])
+  @@map("webhook_subscriptions")
+}
+
+model WebhookDelivery {
+  id           String                @id @default(uuid())
+  endpointId   String
+  event        WebhookEvent
+  status       WebhookDeliveryStatus @default(PENDING)
+  payload      Json
+  requestHeaders Json?
+  responseCode Int?
+  responseBody String?
+  errorMessage String?
+  deliveredAt  DateTime?
+  createdAt    DateTime              @default(now())
+
+  endpoint WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId])
+  @@index([event])
+  @@index([status])
+  @@index([createdAt])
+  @@map("webhook_deliveries")
+}

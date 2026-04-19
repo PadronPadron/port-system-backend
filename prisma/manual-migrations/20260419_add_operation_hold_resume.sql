@@ -1,0 +1,19 @@
+ALTER TABLE "operations"
+ADD COLUMN IF NOT EXISTS "statusBeforeHold" "OperationStatus",
+ADD COLUMN IF NOT EXISTS "holdReason" TEXT,
+ADD COLUMN IF NOT EXISTS "holdAt" TIMESTAMP(3),
+ADD COLUMN IF NOT EXISTS "resumedAt" TIMESTAMP(3);
+
+DO $$
+BEGIN
+  ALTER TYPE "AuditAction" ADD VALUE 'OPERATION_RESUMED';
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  ALTER TYPE "WebhookEvent" ADD VALUE 'OPERATION_RESUMED';
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
